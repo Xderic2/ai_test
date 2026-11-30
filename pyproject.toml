@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-from-scratch"
+version = "0.1.0"
+description = "A small, readable decoder-only transformer (Llama/Mistral style) trained from scratch with PyTorch."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+bpe = ["tiktoken>=0.6"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+llm-prepare = "llm.prepare_data:main"
+llm-train = "llm.train:main"
+llm-generate = "llm.generate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["SIM300"]  # flags `T > block_size` (tensor-dim naming) as a Yoda condition

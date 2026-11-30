@@ -1,0 +1,22 @@
+{
+  "model": {
+    "block_size": 256,
+    "n_layer": 8,
+    "n_head": 8,
+    "n_kv_head": 2,
+    "n_embd": 512,
+    "dropout": 0.1
+  },
+  "train": {
+    "data_dir": "data/shakespeare_bpe",
+    "out_dir": "checkpoints/shakespeare_bpe",
+    "batch_size": 16,
+    "grad_accum_steps": 4,
+    "max_steps": 3000,
+    "learning_rate": 6e-4,
+    "min_lr": 6e-5,
+    "warmup_steps": 200,
+    "eval_interval": 250,
+    "eval_iters": 100
+  }
+}
